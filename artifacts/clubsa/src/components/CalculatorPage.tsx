@@ -5,6 +5,8 @@ import { ARCHETYPES } from "@/lib/guideData";
 import type { Position, Category, AuthUser, PlayerBuild } from "@/types";
 
 const MAX_STAT = 99;
+// أعلى لفل في الحاسبة (سقف اللفل في اللعبة). الميزانية والحدود تُحسب على هذا الأساس.
+const MAX_LEVEL = 70;
 
 function budgetForLevel(level: number, type: string): number {
   return type === "GK" ? Math.round(180 + level * 1.6) : Math.round(150 + level * 12);
@@ -260,7 +262,7 @@ export default function CalculatorPage({
   onSaveBuild?: (build: PlayerBuild) => void;
 }) {
   const [posId, setPosId] = useState("ST");
-  const [level, setLevel] = useState(50);
+  const [level, setLevel] = useState(MAX_LEVEL);
   const [height, setHeight] = useState(178);
   const [weight, setWeight] = useState(74);
   const [values, setValues] = useState<Record<string, number>>({});
@@ -431,8 +433,8 @@ export default function CalculatorPage({
       <div className="grid grid-cols-3 gap-3 mb-4">
         <label className="rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 flex flex-col gap-1">
           <span className="text-[11px] text-slate-400">اللفل (Level)</span>
-          <input type="number" min={1} max={99} value={level}
-            onChange={(e) => setLevel(Math.max(1, Math.min(99, Number(e.target.value) || 1)))}
+          <input type="number" min={1} max={MAX_LEVEL} value={level}
+            onChange={(e) => setLevel(Math.max(1, Math.min(MAX_LEVEL, Number(e.target.value) || 1)))}
             className="bg-transparent text-slate-100 font-bold outline-none tabular-nums" />
         </label>
         <label className="rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 flex flex-col gap-1">
